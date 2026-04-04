@@ -12,12 +12,11 @@ public interface PlacedOrderService {
 
     List<PlacedOrder> getPlacedOrders();
 
-    List<PlacedOrder> getAllUserPlacedOrders(int id);
+    List<PlacedOrder> getAllUserPlacedOrders(long id);
 
     PlacedOrdersAndCountDTO getUserPlacedOrders(long id, int page, int size);
 
     PlacedOrder createPlacedOrder(PlacedOrderDTO placedOrderDTO, boolean useDefaultAddress);
 
     Page<PlacedOrder> getPlacedOrders(int page, int size);
-    SalesSummaryDTO getSalesSummary();
 }

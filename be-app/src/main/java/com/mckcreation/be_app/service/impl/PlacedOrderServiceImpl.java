@@ -62,12 +62,12 @@ public class PlacedOrderServiceImpl implements PlacedOrderService {
         Timestamp timestamp = new Timestamp(date.getTime());
 
         PlacedOrder placedOrder = PlacedOrder.builder()
-                .orderDescription(placedOrderDTO.getDetails())
-                .amount(placedOrderDTO.getTotal())
+                .orderDetails(placedOrderDTO.getDetails())
+                .total(placedOrderDTO.getTotal())
                 .status(placedOrderDTO.getStatus())
                 .shipping(shipping)
                 .user(user)
-                .orderDate(LocalDateTime.now()) // Assuming current time as order date
+                .createdAt(timestamp)
                 .build();
 
         PlacedOrder savedPlacedOrder = placedOrderRepository.save(placedOrder);
@@ -90,15 +90,15 @@ public class PlacedOrderServiceImpl implements PlacedOrderService {
     }
 
     @Override
-    public List<PlacedOrder> getAllUserPlacedOrders(int id) {
-        return placedOrderRepository.findAllUserPlacedOrders(id);
+    public List<PlacedOrder> getAllUserPlacedOrders(long id) {
+        return placedOrderRepository.findByUserId((long) id);
     }
 
     @Override
     public PlacedOrdersAndCountDTO getUserPlacedOrders(long id, int page, int size) {
 
         return PlacedOrdersAndCountDTO.builder()
-                .placedOrderList(placedOrderRepository.findUserPlacedOrders(id, PageRequest.of(page, size)).getContent())
+                .placedOrderList(placedOrderRepository.findByUserId(id, PageRequest.of(page, size)).getContent())
                 .count(placedOrderRepository.countPlacedOrders())
                 .build();
     }
@@ -180,16 +180,6 @@ public class PlacedOrderServiceImpl implements PlacedOrderService {
     public Page<PlacedOrder> getPlacedOrders(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size);
         return placedOrderRepository.findAll(pageRequest);
-    }
-
-    @Override
-    public SalesSummaryDTO getSalesSummary() {
-        return new SalesSummaryDTO(
-                placedOrderRepository.sumDailySales(),
-                placedOrderRepository.sumMonthlySales(),
-                placedOrderRepository.sumYearlySales(),
-                placedOrderRepository.sumAllTimeSales()
-        );
     }
     // END of new methods
 

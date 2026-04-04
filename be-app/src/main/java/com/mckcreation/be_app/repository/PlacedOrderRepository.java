@@ -12,24 +12,11 @@ import java.util.List;
 
 @Repository
 public interface PlacedOrderRepository extends JpaRepository<PlacedOrder, Long> {
-    @Query("SELECT o FROM PlacedOrder o WHERE o.user.id = :userId")
-    List<PlacedOrder> findAllUserPlacedOrders(@Param("userId") int userId);
 
-    @Query("SELECT o FROM PlacedOrder o WHERE o.user.id = :userId")
-    Page<PlacedOrder> findUserPlacedOrders(@Param("userId") long userId, Pageable pageable);
+    List<PlacedOrder> findByUserId(Long userId);
 
-    @Query("SELECT count(o) FROM PlacedOrder o")
-    long countPlacedOrders();
+    Page<PlacedOrder> findByUserId(Long userId, Pageable pageable);
 
-    @Query("SELECT COALESCE(SUM(o.amount), 0) FROM PlacedOrder o WHERE CAST(o.orderDate AS date) = CURRENT_DATE")
-    double sumDailySales();
-
-    @Query("SELECT COALESCE(SUM(o.amount), 0) FROM PlacedOrder o WHERE YEAR(o.orderDate) = YEAR(CURRENT_DATE) AND MONTH(o.orderDate) = MONTH(CURRENT_DATE)")
-    double sumMonthlySales();
-
-    @Query("SELECT COALESCE(SUM(o.amount), 0) FROM PlacedOrder o WHERE YEAR(o.orderDate) = YEAR(CURRENT_DATE)")
-    double sumYearlySales();
-
-    @Query("SELECT COALESCE(SUM(o.amount), 0) FROM PlacedOrder o")
-    double sumAllTimeSales();
+    @Query("SELECT COUNT(*) FROM PlacedOrder placedOrder")
+    int countPlacedOrders();
 }

@@ -13,5 +13,5 @@ public class PlacedOrdersAndCountDTO {
 
     List<PlacedOrder> placedOrderList;
 
-    int count;
+    long count;
 }

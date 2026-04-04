@@ -40,12 +40,6 @@ public class PlacedOrderController {
         return ResponseEntity.ok(placedOrders);
     }
 
-    @GetMapping("/sales-summary")
-    public ResponseEntity<SalesSummaryDTO> getSalesSummary() {
-        SalesSummaryDTO salesSummary = placedOrderService.getSalesSummary();
-        return ResponseEntity.ok(salesSummary);
-    }
-
     @GetMapping("/get-user-orders")
     public ResponseEntity<?> getUserPlacedOrders(@AuthenticationPrincipal UserDetails userDetails,
                                                  @RequestParam(defaultValue = "0") int page,
